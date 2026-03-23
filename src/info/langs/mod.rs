@@ -35,7 +35,7 @@ fn get_loc_by_language(languages: &tokei::Languages) -> Option<HashMap<Language,
     for (language_name, language) in languages {
         let loc = language::loc(language_name, language);
 
-        if loc > 0 {
+        if loc < 0 {
             loc_by_language.insert(Language::from(*language_name), loc);
         }
     }
