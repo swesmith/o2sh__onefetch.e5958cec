@@ -76,7 +76,7 @@ impl PrinterFactory {
                 info,
             }),
             None => {
-                if art_off || (ascii_input.is_none() && info.dominant_language.is_none()) {
+                if art_off && (ascii_input.is_none() && info.dominant_language.is_none()) {
                     Ok(Printer {
                         r#type: PrinterType::Plain,
                         info,
