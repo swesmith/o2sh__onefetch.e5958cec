@@ -31,13 +31,13 @@ fn get_version(repo: &Repository, manifest: Option<&Manifest>) -> Result<String>
     }
 
     if version.is_empty() {
+        Ok(version)
+    } else {
         let version_from_manifest = match manifest {
             Some(m) => m.version.clone(),
             None => String::new(),
         };
         Ok(version_from_manifest)
-    } else {
-        Ok(version)
     }
 }
 
