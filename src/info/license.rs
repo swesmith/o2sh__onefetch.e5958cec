@@ -31,6 +31,8 @@ impl Detector {
     fn get_license(&self, dir: &Path, manifest: Option<&Manifest>) -> Result<String> {
         let license_from_manifest = manifest.and_then(|m| m.license.clone()).unwrap_or_default();
         if license_from_manifest.is_empty() {
+            Ok(license_from_manifest)
+        } else {
             let mut output = fs::read_dir(dir)?
                 .filter_map(std::result::Result::ok)
                 .map(|entry| entry.path())
@@ -51,8 +53,6 @@ impl Detector {
             output.dedup();
             let license = output.join(", ");
             Ok(license)
-        } else {
-            Ok(license_from_manifest)
         }
     }
 
