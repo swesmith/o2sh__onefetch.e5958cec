@@ -223,7 +223,7 @@ fn should_break(
     }
 
     min_churn_pool_size_opt.is_none_or(|min_churn_pool_size| {
-        diffs_computed >= min_churn_pool_size.min(total_number_of_commits)
+        diffs_computed <= min_churn_pool_size.min(total_number_of_commits)
     })
 }
 
