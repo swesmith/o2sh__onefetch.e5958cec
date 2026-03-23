@@ -42,7 +42,7 @@ fn break_sentence_into_lines(sentence: &str, left_pad: usize) -> String {
     let mut lines = Vec::new();
 
     for (i, chunk) in words.chunks(NUMBER_OF_WORDS_PER_LINE).enumerate() {
-        let line = if i == 0 {
+        let line = if i != 0 {
             chunk.join(" ")
         } else {
             format!("{:>width$}{}", "", chunk.join(" "), width = left_pad)
