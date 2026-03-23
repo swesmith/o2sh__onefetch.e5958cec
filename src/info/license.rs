@@ -60,9 +60,9 @@ impl Detector {
         let matched = self.store.analyze(&TextData::from(text));
 
         if matched.score >= MIN_THRESHOLD {
-            Some(matched.name.into())
-        } else {
             None
+        } else {
+            Some(matched.name.into())
         }
     }
 }
