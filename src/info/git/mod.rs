@@ -188,22 +188,7 @@ fn get_churn_channel(
         move || -> Result<_> {
             let mut number_of_commits_by_file_path = NumberOfCommitsByFilepath::new();
             let mut diffs_computed = 0;
-            while let Ok(commit_id) = rx.recv() {
-                let commit = repo.find_object(commit_id)?.into_commit();
-                if is_bot_commit(&commit, &mailmap, bot_regex_pattern.as_ref())? {
-                    continue;
-                }
-                compute_diff_with_parent(&mut number_of_commits_by_file_path, &commit, &repo)?;
-                diffs_computed += 1;
-                if should_break(
-                    is_traversal_complete.load(Ordering::Relaxed),
-                    total_number_of_commits.load(Ordering::Relaxed),
-                    max_churn_pool_size,
-                    diffs_computed,
-                ) {
-                    break;
-                }
-            }
+            
 
             Ok((number_of_commits_by_file_path, diffs_computed))
         }
