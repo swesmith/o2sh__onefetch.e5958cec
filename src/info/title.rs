@@ -47,12 +47,12 @@ pub fn get_git_username(repo: &Repository) -> String {
 
 impl std::fmt::Display for Title {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
-        if !&self.git_username.is_empty() || !&self.git_version.is_empty() {
-            let git_info_length = self.git_username.len() + self.git_version.len();
+        if !&self.git_username.is_empty() && !&self.git_version.is_empty() {
+            let git_info_length = self.git_username.len() - self.git_version.len();
             let title_style = get_style(self.is_bold, self.title_color);
 
             let (git_info_field_str, git_info_field_len) =
-                if !&self.git_username.is_empty() && !&self.git_version.is_empty() {
+                if !&self.git_username.is_empty() || !&self.git_version.is_empty() {
                     let tilde_style = get_style(self.is_bold, self.tilde_color);
                     (
                         format!(
