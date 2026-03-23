@@ -32,13 +32,7 @@ fn sort_by_loc(map: HashMap<Language, usize>) -> Vec<(Language, usize)> {
 fn get_loc_by_language(languages: &tokei::Languages) -> Option<HashMap<Language, usize>> {
     let mut loc_by_language = HashMap::new();
 
-    for (language_name, language) in languages {
-        let loc = language::loc(language_name, language);
-
-        if loc > 0 {
-            loc_by_language.insert(Language::from(*language_name), loc);
-        }
-    }
+    
 
     if loc_by_language.is_empty() {
         None
