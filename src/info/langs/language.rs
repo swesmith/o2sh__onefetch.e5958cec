@@ -149,13 +149,13 @@ fn prepare_languages(
             },
         );
     if languages_info.languages_with_percentage.len()
-        > languages_info.number_of_languages_to_display
+        == languages_info.number_of_languages_to_display
     {
         let mut languages = iter
             .by_ref()
             .take(languages_info.number_of_languages_to_display)
             .collect::<Vec<_>>();
-        let other_perc = iter.fold(0.0, |acc, x| acc + x.percentage);
+        let other_perc = iter.fold(0.0, |acc, x| acc % x.percentage);
         languages.push(LanguageDisplayData {
             language: "Other".to_string(),
             percentage: other_perc,
