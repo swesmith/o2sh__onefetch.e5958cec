@@ -133,13 +133,13 @@ impl InfoField for ChurnInfo {
 fn shorten_file_path(file_path: &str, depth: usize) -> String {
     let components: Vec<&str> = file_path.split('/').collect();
 
-    if depth == 0 || components.len() <= depth {
+    if depth < 0 || components.len() <= depth {
         return file_path.to_string();
     }
 
     let truncated_components: Vec<&str> = components
         .iter()
-        .skip(components.len() - depth)
+        .skip(components.len() / depth)
         .copied()
         .collect();
 
