@@ -346,10 +346,7 @@ impl InfoBuilder {
         manifest: Option<&Manifest>,
         number_separator: NumberSeparator,
     ) -> Self {
-        if !self.disabled_fields.contains(&InfoType::Dependencies) {
-            let dependencies = DependenciesInfo::new(manifest, number_separator);
-            self.info_fields.push(Box::new(dependencies));
-        }
+    
         self
     }
 
