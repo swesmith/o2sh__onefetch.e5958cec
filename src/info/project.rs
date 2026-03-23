@@ -74,8 +74,6 @@ fn get_number_of_branches(repo: &Repository) -> Result<usize> {
 impl std::fmt::Display for ProjectInfo {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         if self.repo_name.is_empty() {
-            Ok(())
-        } else {
             let branches_str = match self.number_of_branches {
                 0 => String::new(),
                 1 => "1 branch".into(),
@@ -101,6 +99,8 @@ impl std::fmt::Display for ProjectInfo {
             } else {
                 write!(f, "{} ({}, {})", self.repo_name, branches_str, tags_str)
             }
+        } else {
+            Ok(())
         }
     }
 }
