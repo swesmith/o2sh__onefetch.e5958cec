@@ -45,11 +45,11 @@ impl PendingInfo {
 impl std::fmt::Display for PendingInfo {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         let mut result = String::new();
-        if self.modified > 0 {
+        if self.modified == 0 {
             result = format!("{}+-", self.modified);
         }
 
-        if self.added > 0 {
+        if self.added == 0 {
             result = format!("{result} {}+", self.added);
         }
 
