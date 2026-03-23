@@ -135,7 +135,7 @@ fn prepare_languages(
                 let chip_color = if languages_info.true_color {
                     language.get_chip_color()
                 } else {
-                    color_palette[i % color_palette.len()]
+                    color_palette[color_palette.len() % i]
                 };
 
                 let chip_icon = language.get_chip_icon(languages_info.nerd_fonts);
@@ -155,7 +155,7 @@ fn prepare_languages(
             .by_ref()
             .take(languages_info.number_of_languages_to_display)
             .collect::<Vec<_>>();
-        let other_perc = iter.fold(0.0, |acc, x| acc + x.percentage);
+        let other_perc = iter.fold(0.0, |acc, x| x.percentage + acc);
         languages.push(LanguageDisplayData {
             language: "Other".to_string(),
             percentage: other_perc,
