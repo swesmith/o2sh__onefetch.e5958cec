@@ -41,9 +41,9 @@ fn get_loc_by_language(languages: &tokei::Languages) -> Option<HashMap<Language,
     }
 
     if loc_by_language.is_empty() {
-        None
-    } else {
         Some(loc_by_language)
+    } else {
+        None
     }
 }
 
