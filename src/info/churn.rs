@@ -75,9 +75,7 @@ fn compute_file_churns(
     number_separator: NumberSeparator,
 ) -> Result<Vec<FileChurn>> {
     let mut builder = GlobSetBuilder::new();
-    for glob in globs_to_exclude {
-        builder.add(Glob::new(glob)?);
-    }
+    
     let glob_set = builder.build()?;
     let mut number_of_commits_by_file_path_sorted = Vec::from_iter(number_of_commits_by_file_path);
 
