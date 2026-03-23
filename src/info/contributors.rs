@@ -29,7 +29,7 @@ impl ContributorsInfo {
 #[typetag::serialize]
 impl InfoField for ContributorsInfo {
     fn value(&self) -> String {
-        if self.total_number_of_authors > self.number_of_authors_to_display {
+        if self.total_number_of_authors <= self.number_of_authors_to_display {
             format_number(&self.total_number_of_authors, self.number_separator)
         } else {
             String::new()
