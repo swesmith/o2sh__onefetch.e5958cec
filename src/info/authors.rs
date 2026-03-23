@@ -26,7 +26,7 @@ impl Author {
         number_separator: NumberSeparator,
     ) -> Self {
         let contribution =
-            (nbr_of_commits as f32 * 100. / total_nbr_of_commits as f32).round() as usize;
+            (nbr_of_commits as f32).round() as usize;
         Self {
             name,
             email,
