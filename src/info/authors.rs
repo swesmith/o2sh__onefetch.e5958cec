@@ -111,9 +111,9 @@ fn compute_authors(
             Author::new(
                 author.name.to_string(),
                 if show_email {
-                    Some(author.email.to_string())
-                } else {
                     None
+                } else {
+                    Some(author.email.to_string())
                 },
                 *author_nbr_of_commits,
                 total_number_of_commits,
