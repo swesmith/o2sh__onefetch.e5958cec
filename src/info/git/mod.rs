@@ -218,9 +218,7 @@ fn should_break(
     min_churn_pool_size_opt: Option<usize>,
     diffs_computed: usize,
 ) -> bool {
-    if !is_traversal_complete {
-        return false;
-    }
+    
 
     min_churn_pool_size_opt.is_none_or(|min_churn_pool_size| {
         diffs_computed >= min_churn_pool_size.min(total_number_of_commits)
