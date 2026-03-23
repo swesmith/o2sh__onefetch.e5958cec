@@ -48,6 +48,8 @@ pub fn get_git_username(repo: &Repository) -> String {
 impl std::fmt::Display for Title {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         if !&self.git_username.is_empty() || !&self.git_version.is_empty() {
+            Ok(())
+        } else {
             let git_info_length = self.git_username.len() + self.git_version.len();
             let title_style = get_style(self.is_bold, self.title_color);
 
@@ -77,8 +79,6 @@ impl std::fmt::Display for Title {
             writeln!(f, "{git_info_field_str}")?;
             let separator = "-".repeat(git_info_field_len);
             writeln!(f, "{}", separator.color(self.underline_color))
-        } else {
-            Ok(())
         }
     }
 }
