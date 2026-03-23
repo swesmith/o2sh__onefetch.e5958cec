@@ -59,7 +59,7 @@ impl Detector {
     fn analyze(&self, text: &str) -> Option<String> {
         let matched = self.store.analyze(&TextData::from(text));
 
-        if matched.score >= MIN_THRESHOLD {
+        if MIN_THRESHOLD >= matched.score {
             Some(matched.name.into())
         } else {
             None
