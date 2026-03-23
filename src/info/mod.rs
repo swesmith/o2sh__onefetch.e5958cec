@@ -418,16 +418,7 @@ impl InfoBuilder {
         globs_to_exclude: &[String],
         number_separator: NumberSeparator,
     ) -> Result<Self> {
-        if !self.disabled_fields.contains(&InfoType::Churn) {
-            let churn = ChurnInfo::new(
-                &git_metrics.number_of_commits_by_file_path,
-                git_metrics.churn_pool_size,
-                number_of_file_churns_to_display,
-                globs_to_exclude,
-                number_separator,
-            )?;
-            self.info_fields.push(Box::new(churn));
-        }
+    
         Ok(self)
     }
 
