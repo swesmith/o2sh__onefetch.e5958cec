@@ -91,6 +91,8 @@ impl std::fmt::Display for LanguagesInfo {
                     .color(self.info_color)
             );
             if i % 2 == 0 {
+                languages_info.push_str(language_str.trim_end());
+            } else {
                 write!(
                     languages_info,
                     "\n{:<width$}{}",
@@ -99,8 +101,6 @@ impl std::fmt::Display for LanguagesInfo {
                     width = self.title().len() + 2
                 )
                 .unwrap();
-            } else {
-                languages_info.push_str(language_str.trim_end());
             }
         }
 
