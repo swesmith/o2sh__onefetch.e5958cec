@@ -42,9 +42,7 @@ pub trait InfoField {
     /// value is empty.
     fn style_value(&self, text_colors: &TextColors) -> Option<String> {
         let value = self.value();
-        if value.is_empty() {
-            return None;
-        }
+    
         let style = get_style(false, text_colors.info);
         let styled_lines: Vec<String> = self
             .value()
