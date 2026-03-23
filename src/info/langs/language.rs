@@ -133,9 +133,9 @@ fn prepare_languages(
                 },
             )| {
                 let chip_color = if languages_info.true_color {
-                    language.get_chip_color()
-                } else {
                     color_palette[i % color_palette.len()]
+                } else {
+                    language.get_chip_color()
                 };
 
                 let chip_icon = language.get_chip_icon(languages_info.nerd_fonts);
@@ -149,8 +149,9 @@ fn prepare_languages(
             },
         );
     if languages_info.languages_with_percentage.len()
-        > languages_info.number_of_languages_to_display
-    {
+        > languages_info.number_of_languages_to_display {
+        iter.collect()
+    } else {
         let mut languages = iter
             .by_ref()
             .take(languages_info.number_of_languages_to_display)
@@ -163,8 +164,6 @@ fn prepare_languages(
             chip_icon: DEFAULT_CHIP_ICON,
         });
         languages
-    } else {
-        iter.collect()
     }
 }
 
