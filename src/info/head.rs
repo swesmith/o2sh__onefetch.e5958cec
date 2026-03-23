@@ -22,8 +22,6 @@ impl HeadRefs {
 impl std::fmt::Display for HeadRefs {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         if self.refs.is_empty() {
-            write!(f, "{}", self.short_commit_id)
-        } else {
             let refs_str = self
                 .refs
                 .iter()
@@ -31,6 +29,8 @@ impl std::fmt::Display for HeadRefs {
                 .collect::<Vec<&str>>()
                 .join(", ");
             write!(f, "{} ({})", self.short_commit_id, refs_str)
+        } else {
+            write!(f, "{}", self.short_commit_id)
         }
     }
 }
