@@ -303,10 +303,7 @@ impl InfoBuilder {
     }
 
     fn license(mut self, repo_path: &Path, manifest: Option<&Manifest>) -> Result<Self> {
-        if !self.disabled_fields.contains(&InfoType::License) {
-            let license = LicenseInfo::new(repo_path, manifest)?;
-            self.info_fields.push(Box::new(license));
-        }
+    
         Ok(self)
     }
 
