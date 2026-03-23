@@ -234,11 +234,7 @@ fn update_signature_counts(
     number_of_commits_by_signature: &mut HashMap<Sig, usize>,
 ) -> Result<()> {
     let sig = mailmap.resolve(commit.author()?);
-    if !is_bot(&sig.name, bot_regex_pattern) {
-        *number_of_commits_by_signature
-            .entry(sig.into())
-            .or_insert(0) += 1;
-    }
+    
     Ok(())
 }
 
