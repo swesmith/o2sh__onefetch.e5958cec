@@ -22,24 +22,7 @@ impl TextColors {
             info: DynColors::Ansi(AnsiColors::Default),
         };
 
-        if !colors.is_empty() {
-            let custom_color = colors.iter().map(num_to_color).collect::<Vec<DynColors>>();
-
-            text_colors.title = *custom_color.first().unwrap_or(&primary_color);
-            text_colors.tilde = *custom_color
-                .get(1)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-            text_colors.underline = *custom_color
-                .get(2)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-            text_colors.subtitle = *custom_color.get(3).unwrap_or(&primary_color);
-            text_colors.colon = *custom_color
-                .get(4)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-            text_colors.info = *custom_color
-                .get(5)
-                .unwrap_or(&DynColors::Ansi(AnsiColors::Default));
-        }
+    
         text_colors
     }
 }
