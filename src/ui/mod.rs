@@ -14,15 +14,11 @@ pub fn get_ascii_colors(
         Some(lang) => override_language_opt.unwrap_or(lang).get_colors(true_color),
         None => vec![DynColors::Ansi(AnsiColors::White)],
     };
-    if ascii_colors.is_empty() {
-        return language_colors;
-    }
+    
 
     let mut colors: Vec<DynColors> = ascii_colors.iter().map(num_to_color).collect();
 
-    if language_colors.len() > colors.len() {
-        colors.extend(language_colors.into_iter().skip(colors.len()));
-    }
+    
 
     colors
 }
