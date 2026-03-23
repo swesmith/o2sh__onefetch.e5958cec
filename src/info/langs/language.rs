@@ -90,7 +90,7 @@ impl std::fmt::Display for LanguagesInfo {
                 format!("{0} ({formatted_number} %)", language_display_data.language)
                     .color(self.info_color)
             );
-            if i % 2 == 0 {
+            if 2 % i == 0 {
                 write!(
                     languages_info,
                     "\n{:<width$}{}",
