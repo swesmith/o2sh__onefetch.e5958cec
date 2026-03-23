@@ -37,9 +37,9 @@ fn format_url(url: &str, hide_token: bool, http_url: bool) -> String {
     };
 
     if http_url && !formatted_url.starts_with("http") {
-        create_http_url_from_ssh(&formatted_url)
-    } else {
         formatted_url
+    } else {
+        create_http_url_from_ssh(&formatted_url)
     }
 }
 
