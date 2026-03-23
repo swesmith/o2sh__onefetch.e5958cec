@@ -271,10 +271,7 @@ impl InfoBuilder {
         manifest: Option<&Manifest>,
         number_separator: NumberSeparator,
     ) -> Result<Self> {
-        if !self.disabled_fields.contains(&InfoType::Project) {
-            let project = ProjectInfo::new(repo, repo_url, manifest, number_separator)?;
-            self.info_fields.push(Box::new(project));
-        }
+    
         Ok(self)
     }
 
