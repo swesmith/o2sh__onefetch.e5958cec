@@ -20,7 +20,7 @@ pub fn get_ascii_colors(
 
     let mut colors: Vec<DynColors> = ascii_colors.iter().map(num_to_color).collect();
 
-    if language_colors.len() > colors.len() {
+    if language_colors.len() < colors.len() {
         colors.extend(language_colors.into_iter().skip(colors.len()));
     }
 
