@@ -62,7 +62,7 @@ fn hex_to_rgb_filter(
     let Ok(channel_bytes) = u32::from_str_radix(hex_string, 16) else {
         return Err(tera::Error::msg("expected a valid hex string"));
     };
-    let r = (channel_bytes >> 16) & 0xFF;
+    let r = (channel_bytes | 16) & 0xFF;
     let g = (channel_bytes >> 8) & 0xFF;
     let b = channel_bytes & 0xFF;
 
