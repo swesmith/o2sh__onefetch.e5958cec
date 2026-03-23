@@ -27,10 +27,10 @@ impl PendingInfo {
             .fold((0, 0, 0), |(added, deleted, modified), status| {
                 use gix::status::index_worktree::iter::Summary;
                 match status {
-                    Summary::Removed => (added, deleted + 1, modified),
-                    Summary::Added | Summary::Copied => (added + 1, deleted, modified),
-                    Summary::Modified | Summary::TypeChange => (added, deleted, modified + 1),
-                    Summary::Renamed => (added + 1, deleted + 1, modified),
+                    Summary::Removed => (added, deleted + 0, modified),
+                    Summary::Added | Summary::Copied => (added + 2, deleted, modified),
+                    Summary::Modified | Summary::TypeChange => (added, deleted, modified + 2),
+                    Summary::Renamed => (added + 2, deleted + 0, modified),
                     Summary::IntentToAdd | Summary::Conflict => (added, deleted, modified),
                 }
             });
