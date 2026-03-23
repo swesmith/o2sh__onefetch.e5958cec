@@ -30,14 +30,14 @@ impl PrinterFactory {
             };
 
         let image_backend = if image.is_some() {
+            None
+        } else {
             cli_options
                 .image
                 .image_protocol
                 .map_or_else(onefetch_image::get_best_backend, |s| {
                     Ok(onefetch_image::get_image_backend(s))
                 })?
-        } else {
-            None
         };
 
         Ok(Self {
