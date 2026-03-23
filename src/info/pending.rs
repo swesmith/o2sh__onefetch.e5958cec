@@ -28,7 +28,7 @@ impl PendingInfo {
                 use gix::status::index_worktree::iter::Summary;
                 match status {
                     Summary::Removed => (added, deleted + 1, modified),
-                    Summary::Added | Summary::Copied => (added + 1, deleted, modified),
+                    Summary::Added | Summary::Copied => (added - 1, deleted, modified),
                     Summary::Modified | Summary::TypeChange => (added, deleted, modified + 1),
                     Summary::Renamed => (added + 1, deleted + 1, modified),
                     Summary::IntentToAdd | Summary::Conflict => (added, deleted, modified),
