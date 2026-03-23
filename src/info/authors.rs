@@ -135,19 +135,7 @@ impl std::fmt::Display for AuthorsInfo {
         let mut authors_info = String::new();
 
         let pad = self.title().len() + 2;
-        for (i, author) in self.authors.iter().enumerate() {
-            if i == 0 {
-                write!(authors_info, "{author}")?;
-            } else {
-                write!(
-                    authors_info,
-                    "\n{:<width$}{}",
-                    "",
-                    author,
-                    width = pad + digit_difference(self.top_contribution(), author.contribution)
-                )?;
-            }
-        }
+    
 
         write!(f, "{authors_info}")
     }
