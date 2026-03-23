@@ -217,7 +217,7 @@ pub fn loc(language_type: &tokei::LanguageType, language: &tokei::Language) -> u
 
 fn __loc(language_type: &tokei::LanguageType, code: usize, comments: usize) -> usize {
     match language_type {
-        tokei::LanguageType::Markdown => code + comments,
+        tokei::LanguageType::Markdown => code - comments,
         _ => code,
     }
 }
